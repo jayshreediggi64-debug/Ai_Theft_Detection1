@@ -1,0 +1,145 @@
+# Configuration File for Theft Detection System
+# Copy this file to config.json and customize as needed
+
+{
+  "camera": {
+    "source": 0,
+    "id": "CAMERA_001",
+    "name": "Main Entrance",
+    "rtsp_url": null,
+    "resolution": [1280, 720],
+    "fps": 30
+  },
+  
+  "detection": {
+    "model": "yolov8n.pt",
+    "confidence_threshold": 0.5,
+    "enable_tracking": true,
+    "track_history_length": 30
+  },
+  
+  "behavior_analysis": {
+    "loitering_threshold_seconds": 15,
+    "rapid_movement_threshold_pixels": 50,
+    "proximity_threshold_pixels": 80,
+    "enable_after_hours_detection": true,
+    "business_hours": {
+      "start": 6,
+      "end": 22
+    }
+  },
+  
+  "alerts": {
+    "cooldown_seconds": 5,
+    "enable_recording": true,
+    "recording_duration_seconds": 10,
+    "save_snapshots": true,
+    "alert_levels": {
+      "LOW": {
+        "enabled": true,
+        "notify": false
+      },
+      "MEDIUM": {
+        "enabled": true,
+        "notify": true
+      },
+      "HIGH": {
+        "enabled": true,
+        "notify": true
+      }
+    }
+  },
+  
+  "restricted_zones": [
+    {
+      "name": "Cash Register",
+      "enabled": true,
+      "coordinates": [100, 100, 300, 300],
+      "alert_severity": "HIGH"
+    },
+    {
+      "name": "Storage Room",
+      "enabled": false,
+      "coordinates": [400, 200, 600, 400],
+      "alert_severity": "HIGH"
+    }
+  ],
+  
+  "notifications": {
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "sender_email": "your_email@gmail.com",
+      "sender_password": "your_app_password",
+      "recipients": [
+        "security@company.com",
+        "manager@company.com"
+      ],
+      "include_snapshot": true
+    },
+    
+    "webhook": {
+      "enabled": false,
+      "url": "https://your-webhook-url.com/alerts",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    },
+    
+    "telegram": {
+      "enabled": false,
+      "bot_token": "YOUR_BOT_TOKEN",
+      "chat_id": "YOUR_CHAT_ID",
+      "include_photo": true
+    },
+    
+    "discord": {
+      "enabled": false,
+      "webhook_url": "YOUR_DISCORD_WEBHOOK_URL"
+    },
+    
+    "sms": {
+      "enabled": false,
+      "provider": "twilio",
+      "account_sid": "YOUR_ACCOUNT_SID",
+      "auth_token": "YOUR_AUTH_TOKEN",
+      "from_number": "+1234567890",
+      "to_numbers": [
+        "+1234567890"
+      ]
+    }
+  },
+  
+  "storage": {
+    "alerts_directory": "alerts",
+    "max_storage_gb": 10,
+    "retention_days": 30,
+    "auto_cleanup": true
+  },
+  
+  "privacy": {
+    "enable_face_blur": false,
+    "enable_license_plate_blur": false,
+    "blur_strength": 25,
+    "gdpr_compliant": true
+  },
+  
+  "performance": {
+    "use_gpu": true,
+    "process_every_n_frames": 1,
+    "max_fps": 30,
+    "resize_frame": false,
+    "resize_dimensions": [640, 480]
+  },
+  
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "file": "theft_detection.log",
+    "max_file_size_mb": 10,
+    "backup_count": 5
+  }
+}
